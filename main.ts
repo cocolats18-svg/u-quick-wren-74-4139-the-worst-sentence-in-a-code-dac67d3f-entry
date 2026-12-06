@@ -3,14 +3,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The sentence, assembled clause by clause — the reviewer's dread, in order.
-const clauses = [
+// The sentence, built clause by clause — the reviewer's dread, in order.
+const parts = [
   "I read all 400 lines of doEverything,",
   "and the only thing I learned is that",
   "temp2 holds the production password",
   "and the one test for it is commented out.",
 ];
-const line = clauses.join(" ");
+const line = parts.reduce((acc, part) => acc + " " + part);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
